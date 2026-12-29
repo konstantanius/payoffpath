@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Debt Snowball vs Avalanche Calculator — Free Debt Payoff Planner | Payoff Path</title>
+<meta name="description" content="Free debt snowball vs avalanche calculator. Enter your debts, compare payoff orders, see your debt-free date, total interest, and month-by-month schedule. No signup required." />
+<link rel="canonical" href="https://konstantanius.github.io/payoffpath/" />
+<meta property="og:title" content="Debt Snowball vs Avalanche Calculator" />
+<meta property="og:description" content="Compare both payoff strategies with your real numbers. See your debt-free date and interest saved instantly." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://konstantanius.github.io/payoffpath/" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Payoff Path Debt Snowball vs Avalanche Calculator",
+  "url": "https://konstantanius.github.io/payoffpath",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2245%22 fill=%22%23b45309%22/><text x=%2250%22 y=%2268%22 font-size=%2250%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Georgia%22>$</text></svg>" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html">
+      <svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#b45309"/><path d="M50 22 L50 58 M36 40 L50 58 L64 40" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Payoff<strong>Path</strong></span>
+    </a>
+    <nav class="nav-links">
+      <a href="snowball-vs-avalanche.html">Snowball vs Avalanche</a>
+      <a href="debt-payoff-faq.html">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <h1>Debt Snowball vs Avalanche Calculator</h1>
+    <p class="lede">Enter your debts below. We simulate both payoff methods month-by-month and show you exactly which clears you faster — and how much interest you'll save — <strong>free, no email required.</strong></p>
+  </section>
+
+  <!-- ADSENSE-SLOT: after approval, paste your responsive display ad unit here -->
+
+  <section class="card" aria-labelledby="inputs-title">
+    <div class="card-head">
+      <h2 id="inputs-title">1 · Your debts</h2>
+      <div class="btn-row">
+        <button class="btn btn-ghost" id="sampleBtn" type="button">Load example debts</button>
+        <button class="btn btn-ghost" id="clearBtn" type="button">Clear</button>
+      </div>
+    </div>
+
+    <div class="table-scroll">
+      <table class="debt-table" id="debtTable">
+        <thead>
+          <tr>
+            <th style="min-width:150px">Debt name</th>
+            <th>Balance ($)</th>
+            <th>APR (%)</th>
+            <th>Min. payment ($/mo)</th>
+            <th aria-label="remove"></th>
+          </tr>
+        </thead>
+        <tbody id="debtRows"></tbody>
+      </table>
+    </div>
+    <button class="btn btn-ghost add-row" id="addRowBtn" type="button">+ Add another debt</button>
+
+    <div class="grid-2">
+      <label class="field">
+        <span>Extra monthly payment beyond minimums ($)</span>
+        <input type="number" id="extraPayment" min="0" step="10" value="200" inputmode="decimal" />
+      </label>
+      <div class="field">
+        <span>&nbsp;</span>
+        <button class="btn btn-primary btn-block" id="calcBtn" type="button">Calculate my payoff plan</button>
+      </div>
+    </div>
+    <p class="error" id="errorMsg" role="alert" hidden></p>
+  </section>
+
+  <section class="results" id="results" hidden aria-live="polite">
+    <h2 class="sr-only">Your results</h2>
+
+    <div class="result-banner" id="winnerBanner"></div>
+
+    <div class="stat-grid">
+      <div class="stat">
+        <span class="stat-label">Debt-free date</span>
+        <span class="stat-value" id="statDebtFree">—</span>
+        <span class="stat-sub" id="statMonths">—</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Total interest (Snowball)</span>
+        <span class="stat-value" id="statIntSnowball">—</span>
+        <span class="stat-sub">on <span id="statTotalDebt1">—</span> of debt</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Total interest (Avalanche)</span>
+        <span class="stat-value" id="statIntAvalanche">—</span>
+        <span class="stat-sub">on <span id="statTotalDebt2">—</span> of debt</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Interest saved (Avalanche)</span>
+        <span class="stat-value accent" id="statSaved">—</span>
+        <span class="stat-sub" id="statSavedNote">vs. Snowball</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Balance over time</h3>
+      <div class="chart-wrap"><svg id="balanceChart" role="img" aria-label="Line chart comparing remaining balance under snowball and avalanche methods"></svg></div>
+      <div class="legend"><span class="dot dot-snow"></span> Snowball &nbsp;·&nbsp; <span class="dot dot-ava"></span> Avalanche</div>
+    </div>
+
+    <div class="grid-2 results-cols">
+      <div class="card method-card">
+        <h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l8 8a2 2 0 010 3l-7 7a2 2 0 01-3 0l-6-6a2 2 0 010-3l8-9z" stroke="#b45309" stroke-width="1.8" stroke-linejoin="round"/></svg> Snowball order (smallest balance first)</h3>
+        <ol id="snowballOrder" class="payoff-order"></ol>
+        <details class="schedule"><summary>Month-by-month schedule (Snowball)</summary><div class="table-scroll"><table id="snowballTable" class="schedule-table"><thead><tr><th>Month</th><th>Debt paid off</th><th>Total balance after</th></tr></thead><tbody></tbody></table></div></details>
+      </div>
+      <div class="card method-card">
+        <h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2v20M7 7l5-5 5 5" stroke="#0f766e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Avalanche order (highest APR first)</h3>
+        <ol id="avalancheOrder" class="payoff-order"></ol>
+        <details class="schedule"><summary>Month-by-month schedule (Avalanche)</summary><div class="table-scroll"><table id="avalancheTable" class="schedule-table"><thead><tr><th>Month</th><th>Debt paid off</th><th>Total balance after</th></tr></thead><tbody></tbody></table></div></details>
+      </div>
+    </div>
+
+    <div class="btn-row end">
+      <button class="btn btn-ghost" id="printBtn" type="button">Print my payoff plan</button>
+      <button class="btn btn-ghost" id="saveBtn" type="button">Save my numbers</button>
+    </div>
+
+    <!-- AFFILIATE-SLOT: after Amazon Associates / Impact approval, add your recommended balance-transfer and budgeting links here, clearly labeled -->
+    <section class="card affiliate-box">
+      <h3>Next step after you see your numbers</h3>
+      <p>The fastest legal ways to shrink this payoff window: a <strong>0% APR balance-transfer card</strong> (pause interest while you attack principal) or a <strong>budgeting app</strong> that automates your extra payment. Compare current offers on major comparison sites — terms change monthly, so check this week's rates before applying.</p>
+      <p class="disclaimer-inline">Payoff Path may earn a referral commission if you apply through a partner link — at no cost to you. We are not a lender or financial advisor.</p>
+    </section>
+  </section>
+
+  <section class="card explainer">
+    <h2>How the two methods actually work</h2>
+    <div class="grid-2">
+      <div>
+        <h4>The Snowball method</h4>
+        <p>List debts smallest-to-largest. Pay minimums on everything, throw every extra dollar at the smallest balance first. The psychology is powerful: quick wins build momentum, and each freed-up minimum payment "snowballs" into the next debt.</p>
+      </div>
+      <div>
+        <h4>The Avalanche method</h4>
+        <p>List debts by interest rate, highest-to-lowest. Pay minimums, attack the highest APR first. Mathematically this always saves the most interest — but the first win can take longer, which is why it suits analytical personalities.</p>
+      </div>
+    </div>
+    <p class="more-links"><a href="snowball-vs-avalanche.html">Deep dive: which method wins in real life →</a> &nbsp;·&nbsp; <a href="debt-payoff-faq.html">Debt payoff FAQ →</a></p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>Payoff Path</strong> — free, private debt payoff calculators. Your numbers never leave your device.</p>
+    <p class="fine">Payoff Path is an independent educational tool, not a lender, credit counselor, or financial, legal, or tax advisor. Interest simulations assume fixed APRs and on-time minimum payments; actual lender terms vary. Not financial advice. Consult a licensed professional about your situation.</p>
+    <p class="fine">© 2026 Payoff Path. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
